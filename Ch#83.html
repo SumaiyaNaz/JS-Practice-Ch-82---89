@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch#83</title>
+</head>
+<body>
+    <h1>Ch#83</h1>
+    <h2>Form validation: drop-downs</h2>
+
+    <!-- Example 1 -->
+    <h4>Example 1</h4>
+    <form>
+        <input type="radio" id="" name="gender" value="female">Female
+        <input type="radio" id="" name="gender" value="male">Male
+        <input type="radio" id="" name="gender" value="other">Prefer not to say
+        <br>
+        <button type='button' onclick="check()">Submit</button>
+    </form>
+
+    <!-- Example 2 -->
+    <h4>Example 2</h4>
+    <form onSubmit="return checkForSelection();">
+        <select id="states">
+        <option value="" selected="selected">SELECT A STATE</option>
+        <option value="AL">Alabama</option>
+        <option value="AK">Alaska</option>
+        <option value="AZ">Arizona</option>
+        <option value="AR">Arkansas</option>
+        </select>&nbsp;&nbsp;
+        <input type="submit" value="Submit Form">
+    </form>
+
+
+    <script>
+        //Example 1
+        console.log('Example 1');
+
+        var radioInput = document.getElementsByName('gender');
+        console.log(radioInput);       //give all input in array from and in attributes we see that checkd property is false if we hav not select any option
+                                       //if we want to use any attribute value we can get is by using . like radioInput.checked and checked is property of attribute
+
+        function check(){
+        for(var i=0 ; i<radioInput.length ; i++){
+            if(radioInput[i].checked === true){
+                console.log(radioInput[i].value + ' Your option is saved successfully')
+                }   
+            }
+        }
+        console.log('Please select an option')
+        
+        //onclick page dont reload
+        //onsubmit page will reload its form feature
+
+        //Example 2
+        console.log('Example 2');
+
+        function checkForSelection() {
+            if (document.getElementById("states").selectedIndex === 0) {
+            console.log("Please select a state.");
+            return false;
+            }
+        }
+
+    </script>
+</body>
+</html>

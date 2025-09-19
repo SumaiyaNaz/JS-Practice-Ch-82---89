@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch#82</title>
+</head>
+<body>
+    <h1>Ch#82</h1>
+    <h2>Form validation: text fields</h2>
+
+    <!-- If any input field has no value then its by default value is on and it happens only with checkboxes that are checked but don't have an explicit value attribute:-->
+    <input type="checkbox" name="subscribe" checked>
+
+    <!-- Example 1 -->
+    <h4>Example 1</h4>
+    <form onSubmit="return checkForname();">
+        <input type="text" id="nameField" placeholder="Enter your name">
+        <input type="submit" value="Submit Form">
+    </form>
+
+    <!-- Example 2 -->
+    <h4>Example 2</h4>
+    <form onSubmit="return checkForLastName();">
+        <input type="text" id="lastNameField" placeholder="Enter your last name">
+        <input type="submit" value="Submit Form">
+    </form>
+
+    <!-- Example 3 -->
+    <h4>Example 3</h4>
+    <form onSubmit="return checkForAddress();">
+        <input type="text" id="addressField" placeholder="Enter your address">
+        <input type="submit" value="Submit Form">
+    </form>
+
+    <script>
+        //validation means user fills the form as per our requirement like if we want phone number then user can enter only number cant add text
+
+        //Example 1
+        console.log('Example 1');
+
+        function checkForname() {
+            let name = document.getElementById("nameField").value;
+
+            if (document.getElementById("nameField").value.length === 0) {
+                alert("Please enter your name");
+                return false;
+                }
+            else{
+                alert("Your name is : " + name);
+                return true;
+            }
+            }
+
+        //Example 2
+        console.log('Example 2');
+
+        function checkForLastName() {
+            let myname = document.getElementById("lastNameField").value;
+
+            if (document.getElementById("lastNameField").value.length === 0) {
+                alert("Please enter your last name");
+                document.getElementById("lastNameField").focus();
+                return false;
+                }
+            else{
+                alert("Your last name is : " + myname);
+                return true;
+            }
+            }
+
+        //Example 3
+        console.log('Example 3');
+
+        function checkForAddress() {
+            var targetField = document.getElementById("addressField");
+                if (targetField.value.length === 0) {
+                alert("Please enter your address");
+                targetField.focus();
+                targetField.style.background = "red";
+                return false;
+            }
+                targetField.style.background = "white";
+            }
+
+        //Regex is a website and regex builder is its component for making our own pattern
+        //Regex is a search pattern use for form validation like email validation , password validation , etc
+        //Regex builder 
+
+        //Example 4
+        console.log('Example 4');
+
+        let regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        let mail = prompt('Enter your email: ');
+
+        if (regex.test(mail)) {
+            console.log("Valid email address");
+        } else {
+            console.log("Invalid email address");
+        }
+    </script>
+</body>
+</html>

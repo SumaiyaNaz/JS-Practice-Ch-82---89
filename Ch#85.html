@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch#85</title>
+</head>
+<body>
+    <h1>Ch#85</h1>
+    <h2>Form validation: ZIP codes</h2>
+    <input type="number" id="zip" placeholder="enter the pin">
+    <button onclick="validateZIP()">Verify</button>
+    <script>
+        //Zip code is like pin having 5 characters
+        function validateZIP() {
+            var numChars = document.getElementById("zip").value;
+            if (numChars.length < 5) {
+            alert("Please enter a 5-digit code.");
+            return false;
+            }
+            else{
+                alert('Thanks for verifcation')
+            }
+        }
+
+    </script>
+</body>
+</html>

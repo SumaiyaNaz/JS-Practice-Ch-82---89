@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch#87</title>
+</head>
+<body>
+    <h1>Ch#87</h1>
+    <h2>Exceptions: try and catch</h2>
+    <script>
+        //Javascript stop running code if it found error in code as it read line by line 
+        //To prevent from this problem we use try and catch method
+        //Try and catch means we create a box  where we put error so that it wont effect the code which is outside the box so it run normally without stoping the code
+
+        //Syntax
+        //In try block we write code which have error and in catch we can see the error 
+
+        //Error mostly happen when we interact with other machine like API calls
+        //So whenever we send and receive data through API we use try and catch method to prevent our code from errors
+        
+        //Example 1 using try and catch
+        console.log('Example 1');
+
+        try {
+            console.log(fullName);
+            if(fullName == undefined){
+                throw new Error('Please enter a value of fullName');
+            }
+        }
+        //catch (error) its important to write paranthesis as it rececive data as its a parameter and we can write any rror spelling in it
+        catch (error) {
+            console.log(error);
+        }
+
+        //Now the remaining code will run 
+        console.log('My name is Sumaiya');
+
+        //Example 2 using try and catch
+        console.log('Example 2');
+
+        try {
+            let fullName; 
+            console.log(fullName);
+
+            if (fullName == undefined) {
+                throw new Error('Please enter a value of fullName');
+            }
+        }
+        catch (error) {
+            console.log("Caught error:", error.message);
+        }
+      
+        //Example 1 without using try and catch
+        console.log('Example 1');
+
+        console.log(fullName);
+        //Now the remaining code will not run as the error stop the code 
+        console.log('My name is Sumaiya');
+
+        //The throw statement allows you to create custom error messages means we can create error of our own style
+        //Throw use in try block but it should also be in condition block if else or function block or loop block , etc
+        //Means throw use in block of code like function , else if , etc
+        
+
+    </script>
+</body>
+</html>
